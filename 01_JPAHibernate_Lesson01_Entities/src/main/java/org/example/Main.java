@@ -36,7 +36,7 @@ public class Main {
             entityManager.getTransaction().begin();
 
             Product product = new Product();
-            product.setId(3L);
+            product.setId(4L);
             product.setProductName("pan");
 
             entityManager.persist(product); // add to the Hibernate context (IT IS NOT AN INSERT QUERY!)
