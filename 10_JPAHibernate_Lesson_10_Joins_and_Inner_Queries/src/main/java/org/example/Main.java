@@ -36,7 +36,7 @@ public class Main {
         try {
             entityManager.getTransaction().begin();
             
-            /*Course course = new Course();
+            Course course = new Course();
             course.setName("Course 3");
             entityManager.persist(course);
             Student student = new Student();
@@ -46,7 +46,7 @@ public class Main {
             enrollment.setCourse(course);
             enrollment.setStudent(student);
             enrollment.setDateOfEnrollment(new Date());
-            entityManager.persist(enrollment);*/
+            entityManager.persist(enrollment);
 
             String jpql2 = "select c, e from Course c LEFT JOIN Enrollment e on e.course = c";
 //            String jpql2 = "select c from Course c LEFT JOIN Enrollment e on e.course = c WHERE c.id = :courseId";
