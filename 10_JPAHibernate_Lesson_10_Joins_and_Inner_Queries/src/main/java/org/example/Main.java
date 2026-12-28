@@ -73,7 +73,7 @@ public class Main {
             for (EnrolledStudent e : enrolledStudents_3) {
                 System.out.println(e);
             }
-
+            
             System.out.println("===============(4)=================");
             String jpql4 = """ 
             SELECT s, (SELECT COUNT(e) FROM Enrollment e WHERE e.student = s) FROM
