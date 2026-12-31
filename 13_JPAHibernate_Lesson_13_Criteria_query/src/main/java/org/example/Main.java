@@ -72,12 +72,23 @@ public class Main {
             Root<Student> studentRoot4 = criteriaQuery4.from(Student.class);
             Predicate condition = criteriaBuilder.gt(studentRoot4.get("age"), 20);
             Predicate condition2 = criteriaBuilder.lessThanOrEqualTo(studentRoot4.get("age"), 50);
+            Predicate condition3 = criteriaBuilder.or(condition, condition2);
+            Predicate condition4 = criteriaBuilder.and(condition, condition2);
             criteriaQuery4
+
+                    // Group by structure in criteria query:
+//                    .multiselect(studentRoot4.get("name"), criteriaBuilder.sum(studentRoot4.get("age")))
+//                    .groupBy(studentRoot4.get("name"))
+//                    .having(criteriaBuilder.gt(criteriaBuilder.sum(studentRoot4.get("age")), 80))
+                    // Group by structure in criteria query.
+
                     .multiselect(studentRoot4.get("name"), studentRoot4.get("age"))
 //                    .where(criteriaBuilder.like(studentRoot4.get("name"), "Hossein"))
 //                    .where(criteriaBuilder.gt(studentRoot4.get("age"), 30))
-                    .where(condition, condition2)
-                    .orderBy(criteriaBuilder.asc(studentRoot4.get("age")))
+                    .where(condition, condition2) // One way to write the AND in the criteria query
+//                    .where(condition4) // Another way to write the AND in criteria query
+//                    .where(condition3) // How write the OR in criteria query
+//                    .orderBy(criteriaBuilder.asc(studentRoot4.get("age")))
             ;
             TypedQuery<Object[]> query4 = entityManager.createQuery(criteriaQuery4);
             List<Object[]> resultList4 = query4.getResultList();
